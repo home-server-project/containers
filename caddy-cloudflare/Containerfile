@@ -1,13 +1,12 @@
 # Caddy with Cloudflare DNS module.
-#
-# Track the official Caddy major-version channel. Docker Hub is the source
-# of truth for both build and runtime images, avoiding release-tag races.
+ARG CADDY_VERSION=2
 
-FROM docker.io/library/caddy:2-builder AS builder
+FROM docker.io/library/caddy:${CADDY_VERSION}-builder AS builder
 
-RUN xcaddy build     --with github.com/caddy-dns/cloudflare
+RUN xcaddy build \
+    --with github.com/caddy-dns/cloudflare
 
-FROM docker.io/library/caddy:2
+FROM docker.io/library/caddy:${CADDY_VERSION}
 
 LABEL org.opencontainers.image.source="https://github.com/home-server-project/containers"       org.opencontainers.image.description="Caddy with Cloudflare DNS-01 support."
 
