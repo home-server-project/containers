@@ -61,8 +61,7 @@ jobs:
             CADDY_VERSION=${{ steps.caddy.outputs.version }}
           tags: |
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:stable
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          no-cache: true
 
       - name: Verify Cloudflare DNS module
         run: |
